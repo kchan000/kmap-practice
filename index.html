@@ -1,28 +1,434 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K-Map Practice Lab — Version 4.2</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K-Map Practice Lab — Version 5.2</title><style>
 *{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#f3f5f9;color:#17243b;margin:0}main{max-width:1050px;margin:auto;padding:26px}h1{margin:0;font-size:32px}h2{font-size:19px;margin:0 0 12px}p{line-height:1.5}header p{color:#53647a;margin:8px 0 22px}.panel{background:white;border:1px solid #dce3ed;border-radius:14px;padding:20px;margin-bottom:16px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}button,select{font:inherit;border:1px solid #aebbd0;border-radius:8px;padding:9px 13px;background:white;color:inherit;cursor:pointer}button:hover{background:#eaf0ff}button.primary,button[aria-pressed=true]{background:#234dc0;color:white;border-color:#234dc0}button:focus-visible,select:focus-visible{outline:3px solid #e8a325;outline-offset:3px}.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.layout>.panel{min-width:0}table{border-collapse:separate;border-spacing:7px;margin:12px auto}th{font-weight:600;color:#53647a;font-size:14px}.cell{width:clamp(48px,10vw,88px);height:clamp(48px,10vw,80px);font-size:25px;position:relative;display:flex;align-items:center;justify-content:center;padding:4px;flex-direction:column;border:2px solid #c9d2e0;background:#f7f9fc}.cell.target{background:#e9f0ff;color:#173b91}.cell.selected{outline:3px solid #1c63d5;outline-offset:2px}.cell small{font-size:10px;min-height:12px;line-height:1}.markers{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:100%}.marker{font-size:10px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 3px;background:white}.equation{font:600 20px ui-monospace,monospace;overflow-wrap:anywhere;background:#f4f6fa;padding:14px;border-radius:8px;min-height:53px}.muted{color:#53647a;font-size:14px}.group{display:flex;align-items:center;gap:8px;margin:8px 0}.group button{padding:4px 8px;margin-left:auto}.status{min-height:48px;font-size:14px;line-height:1.4}.error{color:#a32626}.good{color:#167044}.legend{display:inline-block;border:1px solid currentColor;border-radius:5px;padding:3px 7px;font-weight:700}.actions{display:flex;gap:8px;flex-wrap:wrap}.switch{display:inline-flex;gap:3px;background:#e8edf5;padding:3px;border-radius:10px}.switch button{border:0}.divider{border-top:1px solid #e0e6ef;margin:18px 0}footer{font-size:13px;color:#53647a}@media(max-width:760px){main{padding:14px}.layout{grid-template-columns:1fr}.panel{padding:14px}}
 
 .map-frame{position:relative;width:max-content;max-width:100%;margin:12px auto}.map-frame table{margin:0;border-spacing:0;border-collapse:collapse}.map-frame th{padding:6px}.map-frame td{padding:0;border:1px solid #b4c0d0}.map-frame .cell{border:0;border-radius:0;width:clamp(43px,10vw,80px);height:clamp(43px,10vw,72px);background:#fff}.map-frame .cell.target{background:#eef3ff}.map-frame .cell.selected{background:#c3d6ff;outline:none;box-shadow:inset 0 0 0 3px #2458bb}.map-frame .cell:focus-visible{outline:2px dashed #17243b;outline-offset:-4px}.map-frame .cell span{position:relative;z-index:2}.group-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.map-frame .cell[aria-disabled=true]{cursor:default}.map-frame .cell[aria-disabled=true]:hover{background:inherit}#optmap{overflow-x:auto}#map{overflow-x:auto}
 
 .bit-explanation{border:1px solid #dce3ed;border-left:4px solid var(--group-color);border-radius:8px;padding:9px 12px;margin:6px 0 14px;font-size:14px;background:#fff}.bit-explanation summary{cursor:pointer;font-weight:600}.bit-explanation table{border-collapse:collapse;border-spacing:0;margin:10px 0;width:100%;text-align:center;font:15px ui-monospace,monospace}.bit-explanation td,.bit-explanation th{padding:4px 6px;border:1px solid #dce3ed}.bit-kept{background:#e1f5e8;color:#135c35;font-weight:700}.bit-dropped{color:#64748b;background:#f1f3f6;text-decoration:line-through}.bit-explanation p{margin:8px 0}.bit-explanation .result{font-weight:700;font-family:ui-monospace,monospace}.bit-scroll{overflow-x:auto}.group-explanation-toggle{display:flex;align-items:center;gap:6px;font-size:14px;margin:10px 0}.group-explanation-toggle input{accent-color:#234dc0}
 .five main{max-width:1200px}.five .layout{grid-template-columns:1fr}.map-pair{display:flex;gap:20px;justify-content:center;width:max-content;min-width:100%;padding:0 5px}.map-holder h3{text-align:center;margin:8px 0;font-size:17px}.map-pair .map-frame .cell{width:clamp(40px,7vw,72px);height:clamp(40px,7vw,64px)}.map-pair .map-frame{max-width:none}.five .bit-explanation{max-width:680px}.map-pair .map-holder{flex:none}
-.optimization-reason{margin-top:16px;border:1px solid #dce3ed;border-radius:10px;padding:12px;background:#f8fafc}.optimization-reason h3{margin:0 0 8px;font-size:16px}.optimization-reason table{width:100%;border-collapse:collapse;font-size:14px}.optimization-reason th,.optimization-reason td{text-align:left;padding:7px;border-bottom:1px solid #dce3ed}.optimization-reason p{font-size:14px;margin:8px 0}</style></head><body><main><header><h1>K-Map Practice Lab <small style="font-size:15px;color:#53647a">Version 4.2</small></h1><p>Build groups, simplify Boolean expressions, and compare your work with an optimized solution.</p></header><section class="panel toolbar"><label>Variables <select id="vars"><option value="2">2 — A, B</option><option value="3">3 — A, B, C</option><option value="4" selected>4 — A, B, C, D</option><option value="5">5 — A, B, C, D, E</option></select></label><div class="switch" aria-label="Expression form"><button id="sop" aria-pressed="true">SOP</button><button id="pos" aria-pressed="false">POS</button></div><button id="random" class="primary">Random map</button><button id="custom">Blank custom map</button><button id="edit" aria-pressed="false">Edit values</button></section><div class="layout"><section class="panel"><h2>1. Karnaugh map</h2><div id="hint" class="muted"></div><div id="map"></div><div class="actions"><button id="add" class="primary">Add group</button><button id="clearSelection">Clear selection</button><button id="reset">Remove all groups</button></div><p id="message" class="status" role="status"></p><div class="divider"></div><p class="muted">Groups must be rectangular, contain 1, 2, 4, 8, 16 or 32 cells (depending on map size), and contain only the target value. Open outline ends continue across opposite edges. Matching colors belong to the same group. Groups may overlap; diagonals are not adjacent. In five-variable maps, matching rectangles in both A planes may form one group; matching colors identify the same group across the maps.</p></section><section class="panel"><h2>2. Your solution</h2><div id="coverage" class="muted"></div><div id="groups"></div><div class="equation" id="expression"></div><p id="assessment" class="muted"></p><div class="divider"></div><h2>3. Optimized solution</h2><button id="reveal">Show optimized solution</button><div id="optimal" hidden><p class="muted">Minimum number of groups, then minimum total literals. One optimal solution is shown.</p><div id="optmap"></div><div class="equation" id="optexpression"></div><label class="group-explanation-toggle"><input type="checkbox" id="explain" checked> Show how groups simplify (constant bits)</label><div id="optgroups"></div><div class="optimization-reason" id="optreason"></div></div></section></div><footer>Version 4.2 · Gray-code order: 00, 01, 11, 10 · Runs locally, no accounts or external libraries.</footer></main><script>
+.optimization-reason{margin-top:16px;border:1px solid #dce3ed;border-radius:10px;padding:12px;background:#f8fafc}.optimization-reason h3{margin:0 0 8px;font-size:16px}.optimization-reason table{width:100%;border-collapse:collapse;font-size:14px}.optimization-reason th,.optimization-reason td{text-align:left;padding:7px;border-bottom:1px solid #dce3ed}.optimization-reason p{font-size:14px;margin:8px 0}
+[hidden]{display:none!important}
+.setup{display:grid;gap:14px}
+.setup .toolbar{row-gap:8px}
+.setup-label{font-weight:600}
+.setup fieldset{border:0;padding:0;margin:0;min-width:0}
+.setup fieldset .toolbar{align-items:end}
+.setup input,.setup textarea{font:inherit;color:inherit;max-width:100%;border:1px solid #aebbd0;border-radius:8px;padding:9px 12px}
+.setup input[type=checkbox]{accent-color:#234dc0}
+.setup textarea{display:block;width:100%;resize:vertical;font-family:ui-monospace,monospace}
+.setup input:focus-visible,.setup textarea:focus-visible{outline:3px solid #e8a325;outline-offset:3px}
+.practice-controls{display:grid;gap:12px}
+.practice-controls label:not(.check-option){display:grid;gap:5px}
+.check-option{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.practice-controls details{border-top:1px solid #dce3ed;padding-top:12px}
+.practice-controls summary{cursor:pointer;font-weight:600}
+.practice-controls p{margin:7px 0}
+#ownExpressionForm{display:grid;gap:10px;margin-top:10px}
+#customError:empty{display:none}
+.layout.mapping{grid-template-columns:1fr}
+.problem{border:1px solid #dce3ed;border-radius:10px;background:#f8fafc;padding:12px;margin:0 0 14px}
+.problem p{margin:0}
+.problem .equation{min-height:0;margin:4px 0;background:transparent;padding:2px 0}
+.fill-tools{margin-top:12px}
+.fill-tools button{min-width:42px}
+.map-frame .cell.entry-blank{background:#fff5dd;box-shadow:inset 0 0 0 2px #b78326}
+.map-frame .cell.entry-incorrect{background:#fff0f0;color:#8b2121;box-shadow:inset 0 0 0 2px #b62e38}
+.cell .cell-feedback{font-size:10px;font-weight:600}
+.map-frame .cell.dont-care{color:#5a417b}
+.map-frame .cell.dont-care:not(.selected):not(.entry-incorrect){background:#f5effb}
+button:disabled{cursor:default;opacity:.55}
+#guide h3{font-size:17px;margin:18px 0 6px}#guide p{margin:7px 0}#guide table{width:100%;border-collapse:collapse;text-align:left}#guide th,#guide td{padding:7px;border:1px solid #dce3ed}#guide .guide-example{background:#f4f6fa;padding:12px;border-radius:8px}#guideToggle{margin-bottom:14px}
+
+.map-frame .cell.group-hover{background:#ffe58a!important;color:#503600!important}
+.group:hover,.group:focus-within,.group:focus{background:#fff1b8;border-radius:6px;outline:none}
+.group:focus-visible{outline:2px solid #ae7e00;outline-offset:2px}
+</style></head><body><main><header><h1>K-Map Practice Lab <small style="font-size:15px;color:#53647a">Version 5.2</small></h1><p>Fill a map from a Boolean expression, or start with a map and practice grouping and simplification.</p></header>
+<button id="guideToggle" aria-expanded="false" aria-controls="guide">Mapping &amp; grouping instructions</button>
+<section class="panel" id="guide" hidden aria-labelledby="guideTitle">
+<h2 id="guideTitle">How to map and simplify Boolean expressions</h2>
+<h3>1. Read the map</h3><p>Each cell represents one input combination. Read the row and column labels together in variable order. Gray code runs 00, 01, 11, 10, so adjacent cells differ in just one bit. With five variables, choose the A = 0 or A = 1 map first, then read BC down the rows and DE across the columns.</p>
+<h3>2. Map SOP and POS quickly</h3><table><thead><tr><th>Form</th><th>Uncomplemented variable</th><th>Complemented variable</th><th>Mark matching cells</th></tr></thead><tbody><tr><td>SOP</td><td>1</td><td>0</td><td>1</td></tr><tr><td>POS</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+<p><strong>SOP:</strong> For each product term, find every cell matching its bits and mark 1. Fill all remaining cells with 0. <strong>POS:</strong> For each sum factor, find every cell where all its literals are false and mark 0. Fill all remaining cells with 1.</p>
+<p>In standard form, each term or factor includes every variable, so it identifies one cell. In non-standard form, a missing variable can be either 0 or 1. Ignore its bit when locating cells. With k missing variables, a consistent term or factor covers 2<sup>k</sup> cells.</p>
+<div class="guide-example"><p><strong>Three-variable SOP:</strong> A'B + AC maps A=0, B=1 (010, 011) and A=1, C=1 (101, 111) to 1. All other cells are 0.</p><p><strong>Three-variable POS:</strong> (A+B')(B+C) maps A=0, B=1 (010, 011) and B=0, C=0 (000, 100) to 0. All other cells are 1.</p></div>
+<p><strong>Mixed expressions:</strong> If the expression is neither SOP nor POS, evaluate it for each input combination. Apply parentheses, NOT, AND, then OR, respecting nested expressions. For example, (A+B)'C is 1 only when A=0, B=0, C=1.</p>
+<h3>3. Map don't-care values</h3><p>Mark X at every listed don't-care location, overriding the expression result. A decimal index is the binary input combination, not the physical cell position. For example, decimal 5 in a four-variable map is 0101: AB=01, CD=01. In a five-variable map, decimal 21 is 10101: A=1, BC=01, DE=01. Use leading zeros as needed. Never assume Gray-code columns follow numerical order.</p>
+<h3>Editing groups</h3><p>To delete an existing group, select all and only its cells (including any wraparound or cross-plane cells) and click <strong>Delete selected group</strong>. Hover over a group in either solution list to highlight its corresponding cells in yellow. Other overlapping groups remain intact.</p><h3>4. Enter and check your map</h3><p>Select a starting value (0, 1, X or Erase). The first click on a cell starts with the selected value; consecutive clicks on the same cell cycle 0 → 1 → X → blank → 0. Clicking another cell or choosing a starting value again restarts the cycle. Keyboard entry also works. Check map highlights incorrect or unfinished cells. Retry same expression clears your entries, feedback and groups without generating a new question.</p>
+<h3>5. Group and simplify</h3><p>Group 1s for SOP or 0s for POS. Use rectangles of 1, 2, 4, 8, 16 or 32 cells, as the map allows. Use the largest useful groups, cover every required cell, and avoid unnecessary groups. Overlap is allowed; opposite edges and all four corners can wrap around. Diagonals alone are not adjacent. In five-variable maps, identical rectangles in both A planes can form a single group.</p><p>Use X cells only when they help enlarge a group or reduce the number of groups. Never include the opposite required value or make an X-only group. You do not need to cover every X.</p><p>Keep only the variables whose bits stay constant in a group. For SOP, 0 becomes complemented and 1 stays uncomplemented; join product terms with +. For POS, 0 stays uncomplemented and 1 becomes complemented; multiply the parenthesized sum factors. Compare your work with the optimized solution.</p>
+<button id="closeGuide">Close instructions</button></section>
+<section class="panel setup" aria-label="Practice setup">
+  <div class="toolbar">
+    <span class="setup-label" id="activityLabel">Activity</span>
+    <div class="switch" role="group" aria-labelledby="activityLabel">
+      <button id="expressionActivity" aria-pressed="false">Expression to map</button>
+      <button id="mapActivity" aria-pressed="true">Group a map</button>
+    </div>
+    <label>Variables <select id="vars">
+      <option value="2">2 — A, B</option>
+      <option value="3">3 — A, B, C</option>
+      <option value="4" selected>4 — A, B, C, D</option>
+      <option value="5">5 — A, B, C, D, E</option>
+    </select></label>
+  </div>
+  <div class="toolbar" id="groupingMode">
+    <span class="setup-label" id="simplifyLabel">Simplify as</span>
+    <div class="switch" role="group" aria-labelledby="simplifyLabel">
+      <button id="sop" aria-pressed="true">SOP</button>
+      <button id="pos" aria-pressed="false">POS</button>
+    </div>
+  </div>
+  <label class="check-option"><input type="checkbox" id="randomX"> Include don’t-cares (X) in random problems</label>
+  <div class="toolbar" id="mapControls">
+    <button id="random" class="primary">Random map</button>
+    <button id="custom">Blank custom map</button>
+    <button id="edit" aria-pressed="false">Edit values</button>
+  </div>
+  <div class="practice-controls" id="practiceControls" hidden>
+    <fieldset>
+      <legend class="setup-label">Random expression</legend>
+      <div class="toolbar">
+        <label>Form <select id="problemForm"><option>SOP</option><option>POS</option></select></label>
+        <label>Style <select id="problemStyle"><option value="standard">Standard</option><option value="nonstandard">Non-standard</option></select></label>
+        <button class="primary" id="generateExpression">Generate expression</button>
+      </div>
+      <p class="muted">In standard form, every term or factor uses every variable. Non-standard form can omit variables.</p>
+    </fieldset>
+    <details id="ownExpression">
+      <summary>Write your own expression</summary>
+      <form id="ownExpressionForm">
+        <label>Boolean expression
+          <textarea id="customExpression" aria-describedby="syntaxHelp" rows="2" maxlength="400" placeholder="A'B + (A+B)(A'+B')"></textarea>
+        </label>
+        <p class="muted" id="syntaxHelp">Use <code>'</code> for NOT, <code>+</code> for OR, and adjacency for AND, as in <code>AB</code>, <code>A(A'+B)</code>, or <code>(A+B)(A'+B')</code>. A whole group can be negated with <code>(A+B)'</code>. NOT comes before AND, then OR.</p>
+        <label>Don’t-care indices (optional)
+          <input id="customX" aria-describedby="indexHelp" type="text" maxlength="180" autocomplete="off" placeholder="1, 3">
+        </label>
+        <p class="muted" id="indexHelp"></p>
+        <div><button type="submit">Use my expression</button></div>
+        <p class="error" id="customError" role="status"></p>
+      </form>
+    </details>
+  </div>
+</section>
+<div class="layout" id="workspace"><section class="panel"><h2>1. Karnaugh map</h2>
+<div class="problem" id="problem" hidden>
+  <p class="muted" id="problemLabel"></p>
+  <p class="equation" id="problemExpression"></p>
+  <p class="muted" id="problemX"></p>
+</div>
+<div id="hint" class="muted"></div>
+<div id="fillTools" class="toolbar fill-tools" hidden>
+  <span class="setup-label">Starting value</span><div class="switch" role="group" aria-label="Starting cell value">
+    <button id="fill0" aria-pressed="false">0</button>
+    <button id="fill1" aria-pressed="true">1</button>
+    <button id="fillX" aria-pressed="false">X</button>
+    <button id="fillBlank" aria-pressed="false" aria-label="Erase cell">Erase</button>
+  </div>
+</div>
+<div id="map"></div>
+<div class="actions" id="checkActions" hidden><button class="primary" id="checkMap">Check map</button></div>
+<div class="actions" id="retryActions" hidden style="margin:8px 0"><button id="retryMap">Retry same expression</button></div>
+<div class="actions" id="groupActions"><button id="add" class="primary">Add group</button><button id="deleteGroup">Delete selected group</button><button id="clearSelection">Clear selection</button><button id="reset">Remove all groups</button></div><p id="message" class="status" role="status"></p><div id="groupRules"><div class="divider"></div>
+<p class="muted">Make power-of-two rectangles using target cells and optional X cells. Each group must include at least one target cell. Overlap and wraparound are allowed. Open outlines continue across opposite edges. In five-variable maps, matching rectangles in both A planes can form one group.</p></div>
+</section><section class="panel" id="solutions"><h2>2. Your solution</h2><div id="coverage" class="muted"></div><div id="groups"></div><div class="equation" id="expression"></div><p id="assessment" class="muted"></p><div class="divider"></div><h2>3. Optimized solution</h2><button id="reveal">Show optimized solution</button><div id="optimal" hidden><p class="muted">Minimum number of groups, then minimum total literals. One optimal solution is shown.</p><div id="optmap"></div><div class="equation" id="optexpression"></div><label class="group-explanation-toggle"><input type="checkbox" id="explain" checked> Show how groups simplify (constant bits)</label><div id="optgroups"></div><div class="optimization-reason" id="optreason"></div></div></section></div><footer>Version 5.2 · Gray-code order: 00, 01, 11, 10 · Runs locally, no accounts or external libraries.</footer></main><script>
 'use strict';
 const $=id=>document.getElementById(id), colors=['#2458bb','#a12676','#08785e','#a14a09','#693bb2','#087b97','#8b3030','#4b671a'];
 let n=4,mode='SOP',values=[],groups=[],selected=new Set(),editing=false,revealed=false,solution=[];
+let activity = 'map';
+let practice = null;
+let fillValue = 1;
+let lastClicked = null;
+const cycleValues = [0, 1, 'X', null];
+function nextCellValue(index) {
+  const current = values[index];
+  const next = lastClicked === index ? cycleValues[(cycleValues.indexOf(current)+1)%cycleValues.length] : fillValue;
+  lastClicked = index;
+  return next;
+}
+const isFilling = () => practice !== null && !practice.verified;
+
+const letters = 'ABCDE';
+const dc = 'X';
+
+function parseBoolean(source, variableCount) {
+  const input = source.trim().replace(/^F\s*=\s*/i, '')
+    .replace(/[’′]/g, "'").replace(/[·⋅]/g, '*');
+  const variables = letters.slice(0, variableCount);
+  let position = 0;
+
+  function peek() {
+    while (/\s/.test(input[position] ?? '')) position++;
+    return input[position] ?? '';
+  }
+
+  function take(token) {
+    if (peek() !== token) return false;
+    position++;
+    return true;
+  }
+
+  function fail(message) {
+    throw new Error(message + ' (expression position ' + (position + 1) + ')');
+  }
+
+  function factor() {
+    let read;
+    if (take('(')) {
+      read = sum();
+      if (!take(')')) fail('Expected a closing parenthesis');
+    } else {
+      const token = peek().toUpperCase();
+      if (token === '0' || token === '1') {
+        read = () => Number(token);
+      } else if (/^[A-Z]$/.test(token)) {
+        const variableIndex = variables.indexOf(token);
+        if (variableIndex === -1) fail('Use only the variables ' + variables.split('').join(', '));
+        read = index => (index >> (variableCount - 1 - variableIndex)) & 1;
+      } else {
+        fail('Expected a variable, 0, 1, or an opening parenthesis');
+      }
+      position++;
+    }
+
+    let negated = false;
+    while (take("'")) negated = !negated;
+    return negated ? index => 1 - read(index) : read;
+  }
+
+  function product() {
+    const factors = [factor()];
+    while (take('*') || /^[A-Za-z01(]$/.test(peek())) factors.push(factor());
+    return index => Number(factors.every(read => read(index)));
+  }
+
+  function sum() {
+    const terms = [product()];
+    while (take('+')) terms.push(product());
+    return index => Number(terms.some(read => read(index)));
+  }
+
+  const evaluate = sum();
+  if (peek()) fail('Unexpected character "' + peek() + '"');
+  return evaluate;
+}
+
+function parseDontCares(source, size) {
+  if (!source.trim()) return [];
+  const maximum = size - 1;
+  const indices = source.trim().split(/\s*,\s*|\s+/).map(token => {
+    if (!/^\d+$/.test(token) || Number(token) > maximum) {
+      throw new Error('Enter don’t-care indices from 0 to ' + maximum + ', separated by commas or spaces.');
+    }
+    return Number(token);
+  });
+  return [...new Set(indices)].sort((a, b) => a - b);
+}
+
+function shuffled(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function randomStatement(variableCount, form, standard) {
+  const size = 1 << variableCount;
+  const assignments = Array.from({length: size}, (_, index) => index);
+  const allBits = size - 1;
+  const cubes = [];
+  for (let fixed = 1; fixed <= allBits; fixed++) {
+    if (standard && fixed !== allBits) continue;
+    for (let bits = 0; bits <= allBits; bits++) {
+      if ((bits & fixed) !== bits) continue;
+      const cells = assignments.filter(index => (index & fixed) === bits);
+      cubes.push({fixed, bits, cells});
+    }
+  }
+
+  const pool = shuffled(cubes);
+  const picked = [];
+  const covered = new Set();
+  const minimum = Math.min(variableCount, 4);
+  const count = minimum + Math.floor(Math.random() * Math.min(4, size - minimum));
+  const limit = Math.min(size - 1, Math.ceil(size * 0.75));
+  while (picked.length < count) {
+    const cube = pool.find(({fixed, cells}) => {
+      if (!standard && !picked.length && fixed === allBits) return false;
+      const added = cells.filter(index => !covered.has(index)).length;
+      return added > 0 && covered.size + added <= limit
+        && (picked.length > 0 || cells.length < limit);
+    });
+    if (!cube) break;
+    picked.push(cube);
+    for (const index of cube.cells) covered.add(index);
+  }
+
+  const terms = shuffled(picked).map(({fixed, bits}) => {
+    const literals = [];
+    for (let i = 0; i < variableCount; i++) {
+      const bit = 1 << (variableCount - 1 - i);
+      if (fixed & bit) {
+        const negated = form === 'SOP' ? !(bits & bit) : Boolean(bits & bit);
+        literals.push(letters[i] + (negated ? "'" : ''));
+      }
+    }
+    return form === 'SOP' ? literals.join('') : '(' + literals.join(' + ') + ')';
+  });
+
+  return {source: terms.join(form === 'SOP' ? ' + ' : ''), unused: assignments.filter(index => !covered.has(index))};
+}
+
+function randomDontCares(choices) {
+  const count = Math.min(choices.length, Math.max(1, Math.floor((1 << n) / 8)));
+  return shuffled(choices).slice(0, count).sort((a, b) => a - b);
+}
+
+function startPractice(source, dontCares, label, evaluate) {
+  const overrides = new Set(dontCares);
+  practice = {
+    source,
+    dontCares,
+    label,
+    expected: Array.from({length: 1 << n}, (_, index) => overrides.has(index) ? dc : evaluate(index)),
+    checked: [],
+    verified: false,
+    initialMode: mode
+  };
+  editing = false;
+  values = Array(1 << n).fill(null);
+  fillValue = target();
+  lastClicked = null;
+  resetWork();
+}
+
+function generatePractice() {
+  const form = $('problemForm').value;
+  const standard = $('problemStyle').value === 'standard';
+  const {source, unused} = randomStatement(n, form, standard);
+  const useX = $('randomX').checked;
+  // In generated exercises, keep both Boolean values on the map when there is room.
+  const choices = unused.length > 1 ? unused.slice(0, -1) : unused;
+  const dontCares = useX ? randomDontCares(choices) : [];
+  mode = form;
+  $('customError').textContent = '';
+  startPractice(source, dontCares, (standard ? 'Standard ' : 'Non-standard ') + form, parseBoolean(source, n));
+}
+
+function retryMap() {
+  if (!practice) return;
+  practice.verified = false;
+  practice.checked = [];
+  mode = practice.initialMode;
+  values = Array(1 << n).fill(null);
+  fillValue = target();
+  lastClicked = null;
+  resetWork();
+  msg('Same expression, fresh map.');
+}
+
+function checkMap() {
+  if (!isFilling()) return;
+  lastClicked = null;
+  practice.checked = values.map((value, index) => {
+    if (value === null) return 'blank';
+    return value === practice.expected[index] ? 'correct' : 'incorrect';
+  });
+  const blank = practice.checked.filter(status => status === 'blank').length;
+  const incorrect = practice.checked.filter(status => status === 'incorrect').length;
+  const correct = values.length - blank - incorrect;
+  if (correct === values.length) {
+    practice.verified = true;
+    solution = optimize();
+    msg(solution.length ? 'Map correct! Select cells to create your first group.'
+      : 'Map correct! This map needs no groups in ' + mode + '.', 'good');
+    render();
+    $('map').querySelector('button')?.focus({preventScroll: true});
+    return;
+  }
+
+  msg(correct + ' of ' + values.length + ' correct. ' + incorrect + ' incorrect, ' + blank +
+    ' blank. Use the highlighted cells to revise your map.', 'error');
+  renderMap();
+}
+
 const gray=k=>k===1?[0,1]:[0,1,3,2];
 function dims(){let rb=n===5?2:Math.floor(n/2),cb=n===5?2:n-rb;return {rb,cb,rows:gray(rb),cols:gray(cb)}}
 function target(){return mode==='SOP'?1:0}
 function maskOf(arr){return arr.reduce((m,i)=>m|(1<<i),0)}
 function targetMask(){return maskOf(values.map((v,i)=>v===target()?i:-1).filter(i=>i>=0))}
 function pop(m){let c=0;while(m){m&=m-1;c++}return c}
-function candidates(){let {rows,cols,cb}=dims(),out=new Map(),targetBits=targetMask(),layers=n===5?[[0],[1],[0,1]]:[[0]];for(let planes of layers)for(let h=1;h<=rows.length;h*=2)for(let w=1;w<=cols.length;w*=2)for(let r=0;r<rows.length;r++)for(let c=0;c<cols.length;c++){let cells=[];for(let plane of planes)for(let a=0;a<h;a++)for(let b=0;b<w;b++)cells.push((plane<<4)|(rows[(r+a)%rows.length]<<cb)|cols[(c+b)%cols.length]);let m=maskOf(cells);if((m&targetBits)===m)out.set(m,{mask:m,cells,size:cells.length,literals:n-Math.log2(cells.length)});}return [...out.values()].sort((a,b)=>b.size-a.size||a.mask-b.mask)}
-function optimize(){let all=candidates(),prime=all.filter(a=>!all.some(b=>a.mask!==b.mask&&(a.mask&b.mask)===a.mask)),memo=new Map([[0,[]]]);function solve(rem){if(memo.has(rem))return memo.get(rem);let bit=rem&-rem,best=null;for(let g of prime){if(!(g.mask&bit))continue;let trial=[g,...solve(rem&~g.mask)];let cost=x=>x.reduce((s,g)=>s+g.literals,0);if(!best||trial.length<best.length||(trial.length===best.length&&cost(trial)<cost(best)))best=trial}memo.set(rem,best);return best}return solve(targetMask())}
+function candidates() {
+  const {rows, cols, cb} = dims();
+  const targetBits = targetMask();
+  const allowedBits = values.reduce((mask, value, index) => value === dc
+    ? mask | (1 << index) : mask, targetBits);
+  const planes = n === 5 ? [[0], [1], [0, 1]] : [[0]];
+  const groups = new Map();
+
+  for (const layers of planes) {
+    for (let height = 1; height <= rows.length; height *= 2) {
+      for (let width = 1; width <= cols.length; width *= 2) {
+        for (let row = 0; row < rows.length; row++) {
+          for (let col = 0; col < cols.length; col++) {
+            const cells = [];
+            for (const plane of layers) {
+              for (let r = 0; r < height; r++) {
+                for (let c = 0; c < width; c++) {
+                  cells.push((plane << 4) | (rows[(row + r) % rows.length] << cb) | cols[(col + c) % cols.length]);
+                }
+              }
+            }
+            const mask = maskOf(cells);
+            if ((mask & allowedBits) === mask && (mask & targetBits) !== 0) {
+              groups.set(mask, {mask, cells, size: cells.length, literals: n - Math.log2(cells.length)});
+            }
+          }
+        }
+      }
+    }
+  }
+  return [...groups.values()].sort((a, b) => b.size - a.size || a.mask - b.mask);
+}
+
+function optimize() {
+  const legal = candidates();
+  const prime = legal.filter(group => !legal.some(other =>
+    group.mask !== other.mask && (group.mask & other.mask) === group.mask));
+  const memo = new Map([[0, []]]);
+
+  function solve(remaining) {
+    if (memo.has(remaining)) return memo.get(remaining);
+    const first = remaining & -remaining;
+    let best = null;
+    for (const group of prime) {
+      if (!(group.mask & first)) continue;
+      const trial = [group, ...solve(remaining & ~group.mask)];
+      if (!best || trial.length < best.length || (trial.length === best.length && cost(trial) < cost(best))) {
+        best = trial;
+      }
+    }
+    memo.set(remaining, best);
+    return best;
+  }
+
+  return solve(targetMask());
+}
 function term(g){let parts=[];for(let b=n-1;b>=0;b--){let bits=g.cells.map(i=>(i>>b)&1);if(bits.every(v=>v===bits[0])){let letter='ABCDE'[n-1-b];parts.push(letter+((mode==='SOP'?bits[0]===0:bits[0]===1)?"'":''))}}if(!parts.length)return mode==='SOP'?'1':'0';return mode==='SOP'?parts.join(''):'('+parts.join(' + ')+')'}
 function expression(gs){if(!gs.length)return targetMask()===0?(mode==='SOP'?'0':'1'):'—';return gs.map(term).join(mode==='SOP'?' + ':' · ')}
+function coveredTargets(gs, mask = targetMask()){return gs.reduce((m,g)=>m|g.mask,0)&mask}
 function cost(gs){return gs.reduce((s,g)=>s+g.literals,0)}
 function msg(s,type=''){ $('message').textContent=s;$('message').className='status '+type}
-function resetWork(){groups=[];selected.clear();revealed=false;solution=optimize();msg('');render()}
-function newMap(random){values=Array.from({length:1<<n},()=>random?Math.floor(Math.random()*2):0);editing=!random;resetWork()}
+function resetWork(){groups=[];selected.clear();revealed=false;solution=isFilling()?[]:optimize();msg('');render()}
+function newMap(random) {
+  practice = null;
+  values = Array.from({length: 1 << n}, () => random ? Math.floor(Math.random() * 2) : 0);
+  if (random && $('randomX').checked) {
+    for (const index of randomDontCares(values.map((_, i) => i))) values[index] = dc;
+  }
+  editing = !random;
+  resetWork();
+}
 function mark(label,color){let el=document.createElement('span');el.className='marker';el.textContent=label;el.style.color=color;return el}
 // A cyclic interval is represented by its start and length. Full axes never split.
 function interval(indices,length){let set=new Set(indices);if(set.size===length)return {start:0,count:length};for(let i of set)if(!set.has((i+length-1)%length))return {start:i,count:set.size};throw Error('Invalid interval')}
@@ -31,27 +437,278 @@ function outlinePath(x,y,X,Y,openL,openR,openT,openB){let r=Math.min(12,(X-x)/3,
 if(!openT)p.push(`M ${x+tl} ${y} H ${X-tr}`);if(tr)p.push(`M ${X-tr} ${y} Q ${X} ${y} ${X} ${y+tr}`);if(!openR)p.push(`M ${X} ${y+tr} V ${Y-br}`);if(br)p.push(`M ${X} ${Y-br} Q ${X} ${Y} ${X-br} ${Y}`);if(!openB)p.push(`M ${X-br} ${Y} H ${x+bl}`);if(bl)p.push(`M ${x+bl} ${Y} Q ${x} ${Y} ${x} ${Y-bl}`);if(!openL)p.push(`M ${x} ${Y-bl} V ${y+tl}`);if(tl)p.push(`M ${x} ${y+tl} Q ${x} ${y} ${x+tl} ${y}`);return p.join(' ')}
 const svgNS='http://www.w3.org/2000/svg';
 function drawMap(host,gs,interactive){if(host._observers)host._observers.forEach(o=>o.disconnect());host._observers=[];host.replaceChildren();let wrapper=document.createElement("div");wrapper.className=n===5?"map-pair":"single-map";host.append(wrapper);for(let plane=0;plane<(n===5?2:1);plane++){let holder=document.createElement("div");holder.className="map-holder";wrapper.append(holder);if(n===5){let heading=document.createElement("h3");heading.textContent="A = "+plane;holder.append(heading)}drawPlane(holder,gs,interactive,plane,host)}}
-function drawPlane(host,gs,interactive,plane,root){let {rb,cb,rows,cols}=dims(),frame=document.createElement('div'),t=document.createElement('table'),head=t.insertRow(),corner=document.createElement('th'),buttons=[];frame.className='map-frame';corner.textContent=n===5?'BC / DE':'ABCDE'.slice(0,rb)+' / '+'ABCDE'.slice(rb,n);head.append(corner);for(let c of cols){let th=document.createElement('th');th.textContent=c.toString(2).padStart(cb,'0');head.append(th)}for(let r of rows){let tr=t.insertRow(),th=document.createElement('th');th.textContent=r.toString(2).padStart(rb,'0');tr.append(th);let line=[];buttons.push(line);for(let c of cols){let i=(plane<<4)|(r<<cb)|c,td=tr.insertCell(),b=document.createElement('button');b.className='cell'+(values[i]===target()?' target':'')+(interactive&&selected.has(i)?' selected':'');b.setAttribute('aria-label',`Cell ${i.toString(2).padStart(n,'0')}, value ${values[i]}`);b.setAttribute('aria-pressed',interactive&&selected.has(i));let val=document.createElement('span');val.textContent=values[i];b.append(val);if(interactive)b.onclick=()=>{if(editing){values[i]=1-values[i];resetWork();return}if(values[i]!==target()){msg('Select only '+target()+' cells in '+mode+' mode.','error');return}selected.has(i)?selected.delete(i):selected.add(i);msg(selected.size+' cells selected.');renderMap()};else{b.setAttribute('aria-disabled','true');b.tabIndex=-1}td.append(b);line.push(b)}}let svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','group-overlay');svg.setAttribute('aria-hidden','true');frame.append(t,svg);host.append(frame);
+function drawPlane(host,gs,interactive,plane,root){let {rb,cb,rows,cols}=dims(),frame=document.createElement('div'),t=document.createElement('table'),head=t.insertRow(),corner=document.createElement('th'),buttons=[];frame.className='map-frame';corner.textContent=n===5?'BC / DE':'ABCDE'.slice(0,rb)+' / '+'ABCDE'.slice(rb,n);head.append(corner);for(let c of cols){let th=document.createElement('th');th.textContent=c.toString(2).padStart(cb,'0');head.append(th)}for(let r of rows){let tr=t.insertRow(),th=document.createElement('th');th.textContent=r.toString(2).padStart(rb,'0');tr.append(th);let line=[];buttons.push(line);for(let c of cols){let i=(plane<<4)|(r<<cb)|c,td=tr.insertCell(),b=document.createElement('button');configureCell(b,i,interactive);td.append(b);line.push(b)}}let svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','group-overlay');svg.setAttribute('aria-hidden','true');frame.append(t,svg);host.append(frame);
 function paint(){if(!frame.isConnected||!frame.clientWidth)return;let base=frame.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${base.width} ${base.height}`);svg.replaceChildren();gs.forEach((g,j)=>{let cells=g.cells.filter(i=>n!==5||(i>>>4)===plane);if(!cells.length)return;let ri=cells.map(i=>rows.indexOf((i&15)>>cb)),ci=cells.map(i=>cols.indexOf(i&((1<<cb)-1))),rs=segments(interval(ri,rows.length),rows.length),cs=segments(interval(ci,cols.length),cols.length);let inset=4+(j%4)*3;for(let R of rs)for(let C of cs){let a=buttons[R.a][C.a].getBoundingClientRect(),b=buttons[R.b][C.b].getBoundingClientRect();let x=a.left-base.left+(C.openA?-1:inset),X=b.right-base.left+(C.openB?1:-inset),y=a.top-base.top+(R.openA?-1:inset),Y=b.bottom-base.top+(R.openB?1:-inset);let path=document.createElementNS(svgNS,'path');path.setAttribute('d',outlinePath(x,y,X,Y,C.openA,C.openB,R.openA,R.openB));path.setAttribute('fill','none');path.setAttribute('stroke',colors[j%colors.length]);path.setAttribute('stroke-width','3');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path)}})}paint();let observer=new ResizeObserver(paint);root._observers.push(observer);observer.observe(frame)}
-function renderMap(){drawMap($('map'),groups,true)}
+function setCell(index, value) {
+  if (values[index] === value) return;
+  values[index] = value;
+  if (isFilling()) {
+    if (practice.checked.length) {
+      practice.checked[index] = null;
+      msg('Check your map again when ready.');
+    }
+    renderMap();
+  } else {
+    resetWork();
+  }
+}
+
+function configureCell(button, index, interactive) {
+  const value = values[index];
+  const filling = interactive && isFilling();
+  const status = filling && practice.checked[index];
+  const selectedCell = interactive && selected.has(index);
+  button.type = 'button';
+  button.dataset.index = index;
+  button.className = 'cell';
+  button.classList.toggle('target', !filling && value === target());
+  button.classList.toggle('dont-care', value === dc);
+  button.classList.toggle('selected', selectedCell);
+  const statusLabel = {correct:'correct', incorrect:'incorrect', blank:'needs an entry'}[status];
+  button.setAttribute('aria-label', 'Cell ' + index.toString(2).padStart(n, '0') +
+    ', value ' + (value ?? 'blank') + (statusLabel ? ', ' + statusLabel : ''));
+  const display = document.createElement('span');
+  display.textContent = value ?? '–';
+  button.append(display);
+  if (status === 'blank' || status === 'incorrect') {
+    button.classList.add('entry-' + status);
+    const badge = document.createElement('span');
+    badge.className = 'cell-feedback';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = status === 'blank' ? 'Blank' : 'Recheck';
+    button.append(badge);
+  }
+  if (!interactive) {
+    button.setAttribute('aria-disabled', 'true');
+    button.tabIndex = -1;
+    return;
+  }
+  if (!filling && !editing) button.setAttribute('aria-pressed', selectedCell);
+  button.onclick = () => {
+    if (filling) {
+      setCell(index, nextCellValue(index));
+      return;
+    }
+    if (editing) {
+      setCell(index, value === 0 ? 1 : value === 1 ? dc : 0);
+      return;
+    }
+    if (value !== target() && value !== dc) {
+      msg('Select ' + target() + ' or X cells for ' + mode + ' grouping.', 'error');
+      return;
+    }
+    if (selectedCell) selected.delete(index);
+    else selected.add(index);
+    msg(selected.size + ' cells selected.');
+    renderMap();
+  };
+  if (filling || editing) button.onkeydown = event => {
+    const key = event.key.toUpperCase();
+    if (['0','1',dc,'DELETE','BACKSPACE'].includes(key)) lastClicked = null;
+    if (['0', '1', dc].includes(key)) {
+      event.preventDefault();
+      setCell(index, key === dc ? dc : Number(key));
+    } else if (filling && (key === 'DELETE' || key === 'BACKSPACE')) {
+      event.preventDefault();
+      setCell(index, null);
+    }
+  };
+}
+
+function renderMap() {
+  const host = $('map');
+  const focused = host.contains(document.activeElement) ? document.activeElement.dataset.index : undefined;
+  drawMap(host, groups, true);
+  if (focused !== undefined) host.querySelector('[data-index="' + focused + '"]')?.focus({preventScroll: true});
+}
+
 function bitAnalysis(g){return Array.from({length:n},(_,k)=>{let bits=g.cells.map(i=>(i>>(n-1-k))&1),constant=bits.every(b=>b===bits[0]);return {letter:'ABCDE'[k],bits,constant,bit:bits[0],literal:constant?'ABCDE'[k]+((mode==='SOP'?bits[0]===0:bits[0]===1)?"'":''):'—'}})}
 function explanation(g,j){let data=bitAnalysis(g),box=document.createElement('details');box.className='bit-explanation';box.style.setProperty('--group-color',colors[j%colors.length]);box.open=true;let summary=document.createElement('summary');summary.textContent='How this group simplifies';box.append(summary);let intro=document.createElement('p');intro.textContent='Compare the input bits of every cell in this group. Keep the columns that never change.';box.append(intro);let scroll=document.createElement('div');scroll.className='bit-scroll';let table=document.createElement('table');let addRow=(label,entries,header=false)=>{let tr=table.insertRow();let th=document.createElement('th');th.scope='row';th.textContent=label;tr.append(th);entries.forEach((entry,k)=>{let td=document.createElement(header?'th':'td');if(header)td.scope='col';td.textContent=entry;td.className=data[k].constant?'bit-kept':'bit-dropped';tr.append(td)})};addRow('Input',data.map(d=>d.letter),true);g.cells.forEach((_,i)=>addRow('Cell '+(i+1),data.map(d=>d.bits[i])));addRow('Keep?',data.map(d=>d.constant?String(d.bit):'—'));addRow('Literal',data.map(d=>d.literal));scroll.append(table);box.append(scroll);let kept=data.filter(d=>d.constant),removed=data.filter(d=>!d.constant);let desc=document.createElement('p');desc.textContent='Keep: '+(kept.map(d=>d.letter+' = '+d.bit).join(', ')||'none')+'. Eliminate: '+(removed.map(d=>d.letter).join(', ')||'none')+'.';box.append(desc);let rule=document.createElement('p');rule.textContent=mode==='SOP'?"SOP: constant 0 becomes a negated variable; constant 1 stays unnegated.":"POS: constant 0 stays unnegated; constant 1 becomes a negated variable.";box.append(rule);let result=document.createElement('p');result.className='result';result.textContent='Group term: '+term(g);box.append(result);return box}
-function groupList(id,gs,optimal){let el=$(id);el.replaceChildren();gs.forEach((g,j)=>{let row=document.createElement('div');row.className='group';let badge=mark((optimal?'O':'G')+(j+1),colors[j%colors.length]);let label=document.createElement('span');label.textContent=term(g)+' · '+g.size+' cell'+(g.size===1?'':'s')+(n===5&&g.cells.some(i=>i<16)&&g.cells.some(i=>i>=16)?' · Both A maps':'');row.append(badge,label);if(!optimal){let b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{groups.splice(j,1);msg('Group removed.');render()};row.append(b)}el.append(row);if(optimal && $('explain').checked)el.append(explanation(g,j))})}
+function highlightGroup(g,optimal){
+  const host=$(optimal?'optmap':'map');
+  const indices=new Set(g?g.cells:[]);
+  host.querySelectorAll('.cell').forEach(cell=>cell.classList.toggle('group-hover',indices.has(Number(cell.dataset.index))));
+}
+function groupList(id,gs,optimal){let el=$(id);el.replaceChildren();gs.forEach((g,j)=>{let row=document.createElement('div');row.className='group';row.tabIndex=0;row.onmouseenter=()=>highlightGroup(g,optimal);row.onmouseleave=()=>highlightGroup(null,optimal);row.onfocusin=()=>highlightGroup(g,optimal);row.onfocusout=e=>{if(!row.contains(e.relatedTarget))highlightGroup(null,optimal)};let badge=mark((optimal?'O':'G')+(j+1),colors[j%colors.length]);let label=document.createElement('span');label.textContent=term(g)+' · '+g.size+' cell'+(g.size===1?'':'s')+(n===5&&g.cells.some(i=>i<16)&&g.cells.some(i=>i>=16)?' · Both A maps':'');row.append(badge,label);if(!optimal){let b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{groups.splice(j,1);msg('Group removed.');render()};row.append(b)}el.append(row);if(optimal && $('explain').checked)el.append(explanation(g,j))})}
 function optimizationFeedback(gs,opt,mask,variables){
- const covered=gs.reduce((m,g)=>m|g.mask,0), complete=covered===mask, missing=pop(mask&~covered), gc=gs.length-opt.length, lc=cost(gs)-cost(opt);
+ const covered=coveredTargets(gs,mask), complete=covered===mask, missing=pop(mask&~covered), gc=gs.length-opt.length, lc=cost(gs)-cost(opt);
  let explanation=[];
  if(!complete) explanation.push(`Your solution is incomplete: ${missing} target cell${missing===1?' is':'s are'} still uncovered. The optimized solution covers all target cells without including opposite values. Compare group and literal counts only after completing your solution.`);
  else if(gc===0&&lc===0) explanation.push('Your solution is equally optimal! It covers the same target cells with the same minimum number of groups and literals. Different valid grouping arrangements can be equally good.');
  else {if(gc>0) explanation.push(`The optimized solution uses ${gc} fewer group${gc===1?'':'s'}, so it has fewer Boolean terms.`); if(lc>0) explanation.push(`It uses ${lc} fewer literal occurrences, reducing the number of variable inputs in the expression.`); if(lc<0) explanation.push(`It uses ${-lc} more literal occurrences, but fewer terms take priority under this program’s optimization rule.`);}
  if(complete&&gc===0&&lc>0) explanation.push('Both solutions use the same number of terms, so the one with fewer literals is preferred.');
- const all=gs.reduce((m,g)=>m|g.mask,0), redundant=gs.map((g,i)=>({g,i})).filter(({g,i})=>gs.filter((_,j)=>j!==i).reduce((m,h)=>m|h.mask,0)===all);
+ const redundant=gs.map((g,i)=>({g,i})).filter(({i})=>coveredTargets(gs.filter((_,j)=>j!==i),mask)===covered);
  if(redundant.length) explanation.push('Individually redundant groups: '+redundant.map(({i})=>'G'+(i+1)).join(', ')+'. Each can be removed on its own without reducing current coverage; do not necessarily remove all at once.');
- if(opt.length===0) explanation.push('There are no target cells, so no groups are necessary. The function is constant.');
+ if(opt.length===0) explanation.push('There are no target cells, so no groups are necessary. A constant expression covers this map.');
  else if(opt.some(g=>g.size===2**variables)) explanation.push('The entire map forms one group. All input bits change, so every variable disappears and the function is constant.');
  else explanation.push('Every time a valid group doubles in size, one additional input bit changes and one literal is eliminated. Overlap is allowed when it helps cover cells with larger groups.');
  return {covered:pop(covered),total:pop(mask),gc,lc,explanation};
 }
 function renderOptimizationReason(){const result=optimizationFeedback(groups,solution,targetMask(),n), host=$('optreason');host.replaceChildren();const title=document.createElement('h3');title.textContent='Why is this solution preferred?';host.append(title);let table=document.createElement('table');for(const [i,row] of [['Measure','Your solution','Optimized'],['Target cells covered',`${result.covered}/${result.total}`,`${result.total}/${result.total}`],['Groups / terms',groups.length,solution.length],['Literal occurrences',cost(groups),cost(solution)]].entries()){let tr=table.insertRow();for(const value of row){let cell=document.createElement(i===0?'th':'td');cell.textContent=value;tr.append(cell)}}host.append(table);for(const text of result.explanation){let p=document.createElement('p');p.textContent=text;host.append(p)}let p=document.createElement('p');p.className='muted';p.textContent='Optimization rule: cover all target cells, minimize the number of groups first, then minimize total literal occurrences. Simpler expressions often require fewer logic-gate inputs; exact hardware cost depends on implementation.';host.append(p)}
-function render(){ document.body.classList.toggle('five',n===5);$('sop').setAttribute('aria-pressed',mode==='SOP');$('pos').setAttribute('aria-pressed',mode==='POS');$('edit').setAttribute('aria-pressed',editing);$('edit').textContent=editing?'Done editing':'Edit values';$('hint').textContent=editing?'Click any cell to toggle 0 ↔ 1. Choose Done editing to begin grouping.':`Select ${target()} cells, then click Add group. ${mode==='SOP'?'Group 1s for products.':'Group 0s for sums.'}`;$('add').disabled=editing;$('clearSelection').disabled=editing;renderMap();let covered=groups.reduce((m,g)=>m|g.mask,0),total=pop(targetMask()),complete=covered===targetMask();$('coverage').textContent=`${pop(covered)} of ${total} target cells covered · ${groups.length} groups · ${cost(groups)} literals`;groupList('groups',groups,false);$('expression').textContent=expression(groups);let a=$('assessment');a.className='muted';if(!complete)a.textContent='Incomplete: cover every target cell. The expression is not yet equivalent to the map.';else if(groups.length===solution.length&&cost(groups)===cost(solution)){a.textContent='Correct and optimized!';a.className='good'}else{a.textContent='Correct coverage! Try larger or fewer groups to simplify further.';a.className='good'}$('optimal').hidden=!revealed;$('reveal').textContent=revealed?'Hide optimized solution':'Show optimized solution';if(revealed)drawMap($('optmap'),solution,false);groupList('optgroups',solution,true);$('optexpression').textContent=expression(solution);if(revealed)renderOptimizationReason()}
-$('add').onclick=()=>{if(!selected.size){msg('Select at least one cell.','error');return}let m=maskOf([...selected]),g=candidates().find(g=>g.mask===m);if(!g){msg('Invalid group. Select a power-of-two rectangle; wrapping across edges and identical rectangles across A planes are allowed.','error');return}if(groups.some(x=>x.mask===m)){msg('This group already exists.','error');return}groups.push(g);selected.clear();msg('Group added: '+term(g),'good');render()};$('clearSelection').onclick=()=>{selected.clear();msg('Selection cleared.');render()};$('reset').onclick=()=>{groups=[];selected.clear();msg('All student groups removed.');render()};$('random').onclick=()=>newMap(true);$('custom').onclick=()=>newMap(false);$('edit').onclick=()=>{editing=!editing;selected.clear();msg('');render()};$('vars').onchange=()=>{n=Number($('vars').value);newMap(true)};for(let m of ['SOP','POS'])$(m.toLowerCase()).onclick=()=>{if(mode===m)return;mode=m;resetWork()};$('explain').onchange=()=>{groupList('groups',groups,false);groupList('optgroups',solution,true)};$('reveal').onclick=()=>{revealed=!revealed;render()};newMap(true);
+function renderFillTools() {
+  for (const [id, value] of [['fill0',0], ['fill1',1], ['fillX',dc], ['fillBlank',null]]) {
+    $(id).setAttribute('aria-pressed', fillValue === value);
+  }
+}
+
+function render() {
+  const filling = isFilling();
+  const showGrouping = !filling && !editing;
+  const expressionActivity = activity === 'expression';
+  document.body.classList.toggle('five', n === 5);
+  $('workspace').classList.toggle('mapping', !showGrouping);
+  $('mapActivity').setAttribute('aria-pressed', !expressionActivity);
+  $('expressionActivity').setAttribute('aria-pressed', expressionActivity);
+  $('mapControls').hidden = expressionActivity;
+  $('practiceControls').hidden = !expressionActivity;
+  $('groupingMode').hidden = filling;
+  $('sop').setAttribute('aria-pressed', mode === 'SOP');
+  $('pos').setAttribute('aria-pressed', mode === 'POS');
+  $('edit').setAttribute('aria-pressed', editing);
+  $('edit').textContent = editing ? 'Done editing' : 'Edit values';
+  $('problem').hidden = !practice;
+  $('fillTools').hidden = !filling;
+  $('checkActions').hidden = !filling;
+  $('retryActions').hidden = !practice;
+  $('groupActions').hidden = !showGrouping;
+  $('groupRules').hidden = !showGrouping;
+  $('solutions').hidden = !showGrouping;
+  if (practice) {
+    const prefix = /^F\s*=/i.test(practice.source) ? '' : 'F = ';
+    $('problemExpression').textContent = prefix + practice.source;
+    $('problemLabel').textContent = practice.label;
+    $('problemX').textContent = practice.dontCares.length
+      ? 'Mark X at ' + practice.dontCares.map(index =>
+        index + ' (' + index.toString(2).padStart(n, '0') + ')').join(', ') + '.'
+      : 'No don’t-care cells in this problem.';
+  }
+  $('indexHelp').textContent = 'Enter numbers from 0 to ' + ((1 << n) - 1) +
+    ', separated by commas or spaces. Each number is the decimal value of the input bits in ' +
+    letters.slice(0, n) + ' order. Mark these cells X regardless of the expression’s value.';
+  $('hint').textContent = filling
+    ? 'Choose a starting value, then click a cell. Repeated clicks on that cell cycle 0 → 1 → X → blank → 0. Click another cell to start with the selected value. You can also type 0, 1, X, or Delete. Fill every cell, then check your map.'
+    : editing
+      ? 'Click to cycle through 0, 1, and X, or type a value on a focused cell. Choose Done editing to begin grouping.'
+      : (mode === 'SOP' ? 'Group the 1s to make product terms' : 'Group the 0s to make sum factors') +
+        '. Include X cells if they help make a larger group. To delete a group, select exactly its cells and click Delete selected group. Hover over a group in the solution panel to highlight its cells in yellow.';
+  renderFillTools();
+  renderMap();
+  if (!showGrouping) return;
+
+  const mask = targetMask();
+  const covered = coveredTargets(groups, mask);
+  const literals = cost(groups);
+  $('coverage').textContent = pop(covered) + ' of ' + pop(mask) + ' target cells covered · ' +
+    groups.length + (groups.length === 1 ? ' group' : ' groups') + ' · ' +
+    literals + (literals === 1 ? ' literal' : ' literals');
+  groupList('groups', groups, false);
+  $('expression').textContent = expression(groups);
+  const assessment = $('assessment');
+  assessment.className = covered === mask ? 'good' : 'muted';
+  if (covered !== mask) {
+    assessment.textContent = 'Incomplete. Cover every target cell to match the map.';
+  } else if (groups.length === solution.length && cost(groups) === cost(solution)) {
+    assessment.textContent = mask ? 'Correct and optimized!' : 'Correct. A constant expression covers this map without groups.';
+  } else {
+    assessment.textContent = 'Correct coverage! Try larger or fewer groups to simplify further.';
+  }
+  $('optimal').hidden = !revealed;
+  $('reveal').textContent = revealed ? 'Hide optimized solution' : 'Show optimized solution';
+  if (revealed) {
+    drawMap($('optmap'), solution, false);
+    groupList('optgroups', solution, true);
+    $('optexpression').textContent = expression(solution);
+    renderOptimizationReason();
+  }
+}
+
+function switchActivity(next) {
+  if (activity === next) return;
+  activity = next;
+  if (next === 'expression') {
+    $('problemForm').value = mode;
+    generatePractice();
+  } else {
+    newMap(true);
+  }
+}
+
+$('add').onclick = () => {
+  if (!selected.size) {
+    msg('Select at least one cell.', 'error');
+    return;
+  }
+  const mask = maskOf([...selected]);
+  const group = candidates().find(candidate => candidate.mask === mask);
+  if (!group) {
+    msg('Select a power-of-two rectangle with at least one ' + target() +
+      ' cell. Rectangles may wrap or span matching locations in both A maps.', 'error');
+    return;
+  }
+  if (groups.some(existing => existing.mask === mask)) {
+    msg('This group already exists.', 'error');
+    return;
+  }
+  groups.push(group);
+  selected.clear();
+  msg('Group added: ' + term(group), 'good');
+  render();
+};
+$('deleteGroup').onclick = () => {
+  if (!selected.size) {msg('Select every cell of the group you want to delete.', 'error');return;}
+  const mask=maskOf([...selected]);
+  const index=groups.findIndex(g=>g.mask===mask);
+  if(index<0){msg('No group exactly matches your selected cells. Select all and only the cells of one existing group.', 'error');return;}
+  const removed=groups.splice(index,1)[0];selected.clear();msg('Group removed: '+term(removed), 'good');render();
+};
+$('clearSelection').onclick = () => {selected.clear();msg('Selection cleared.');render()};
+$('reset').onclick = () => {groups=[];selected.clear();msg('All student groups removed.');render()};
+$('random').onclick = () => newMap(true);
+$('custom').onclick = () => newMap(false);
+$('edit').onclick = () => {editing=!editing;selected.clear();msg('');render()};
+$('vars').onchange = () => {
+  n = Number($('vars').value);
+  if (activity === 'expression') generatePractice();
+  else newMap(true);
+};
+for (const form of ['SOP', 'POS']) {
+  $(form.toLowerCase()).onclick = () => {
+    if (mode === form) return;
+    mode = form;
+    resetWork();
+  };
+}
+for (const [id, value] of [['fill0',0], ['fill1',1], ['fillX',dc], ['fillBlank',null]]) {
+  $(id).onclick = () => {fillValue = value;lastClicked = null;renderFillTools()};
+}
+$('mapActivity').onclick = () => switchActivity('map');
+$('expressionActivity').onclick = () => switchActivity('expression');
+$('generateExpression').onclick = generatePractice;
+$('checkMap').onclick = checkMap;
+$('retryMap').onclick = retryMap;
+function toggleGuide(open) {
+  $('guide').hidden = !open;
+  $('guideToggle').setAttribute('aria-expanded', open);
+  $('guideToggle').textContent = open ? 'Hide mapping & grouping instructions' : 'Mapping & grouping instructions';
+  if (!open) $('guideToggle').focus();
+}
+$('guideToggle').onclick = () => toggleGuide($('guide').hidden);
+$('closeGuide').onclick = () => toggleGuide(false);
+$('ownExpressionForm').onsubmit = event => {
+  event.preventDefault();
+  const source = $('customExpression').value.trim();
+  let evaluate, dontCares;
+  try {
+    evaluate = parseBoolean(source, n);
+    dontCares = parseDontCares($('customX').value, 1 << n);
+  } catch (error) {
+    $('customError').textContent = error.message;
+    return;
+  }
+  $('customError').textContent = '';
+  startPractice(source, dontCares, 'Your expression', evaluate);
+};
+$('explain').onchange = () => groupList('optgroups', solution, true);
+$('reveal').onclick = () => {revealed=!revealed;render()};
+newMap(true);
 </script></body></html>
